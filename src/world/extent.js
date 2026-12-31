@@ -15,7 +15,11 @@ import { HOTEL, CROSS, CROSS_STREETS, LANES } from './layout.js';
 export const EDGE_SOFT = { walker: 14, vehicle: 25 };
 
 function rects({ zMax, crossWest }) {
-  const out = [{ x0: HOTEL.patioX + 0.2, x1: 110, z0: -zMax, z1: zMax, soft: { z0: true, z1: true }, name: 'ocean-drive' }];
+  const out = [
+    { x0: HOTEL.patioX + 0.2, x1: 110, z0: -zMax, z1: zMax, soft: { z0: true, z1: true }, name: 'ocean-drive' },
+    // Playable Los Santos-inspired city grid west of the hotel district.
+    { x0: -480, x1: -85, z0: -1000, z1: 1000, soft: { x0: true, z0: true, z1: true }, name: 'los-santos' },
+  ];
   // the cross-street rectangles reach well into Ocean Drive so a car turning in is always
   // wholly inside one of them
   for (const c of CROSS_STREETS) {
