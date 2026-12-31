@@ -31,12 +31,14 @@ export const CHARACTERS = {
 const LOW_SET = ['sophie', 'megan', 'bryce', 'lewis'];
 const TEX = QUALITY.tier === 'high' ? '' : '-512';
 
+const ASSET_BASE = 'https://cdn.jsdelivr.net/gh/StarKnightt/ocean-drive@main/public';
+
 let pending = null;
 // start the downloads early (main.js calls this before the world build)
 export function preloadPeople() {
   if (pending) return pending;
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const get = (f) => loader.loadAsync(`models/people/${f}.glb`).catch((e) => { console.warn(`people: ${f}.glb failed`, e); return null; });
+  const get = (f) => loader.loadAsync(`${ASSET_BASE}/models/people/${f}.glb`).catch((e) => { console.warn(`people: ${f}.glb failed`, e); return null; });
   const names = QUALITY.tier === 'low' ? LOW_SET : Object.keys(CHARACTERS);
   const requests = Promise.all([get('clips'), get('skate'), ...names.map((n) => get(n + TEX))]);
   pending = Promise.race([
