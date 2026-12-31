@@ -1396,7 +1396,15 @@ function trafficKit(scene, gltf, M, env, pool, probe) {
 export async function buildCarsGlb(scene, renderer) {
   // ?cars=procedural: the old procedural set (comparison / fallback check)
   if (new URLSearchParams(location.search).get('cars') === 'procedural') return buildCars(scene);
-  const [heroGltf, parkedGltf, vinylNor, carpetNor] = await preloadCars();
+  const loaded = await Promise.race([
+    preloadCars(),
+    new Promise((resolve) => setTimeout(() => resolve(null), 8000)),
+  ]);
+  if (!loaded) {
+    console.warn('cars: model downloads timed out; using procedural cars');
+    return buildCars(scene);
+  }
+  const [heroGltf, parkedGltf, vinylNor, carpetNor] = loaded;
   if (!heroGltf) return buildCars(scene);
   const probe = createProbe(renderer, scene);
   probe.capture(CAR.z, true);
