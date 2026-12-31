@@ -1400,7 +1400,7 @@ export async function buildCarsGlb(scene, renderer) {
   if (new URLSearchParams(location.search).get('cars') === 'procedural') return buildCars(scene);
   const loaded = await Promise.race([
     preloadCars(),
-    new Promise((resolve) => setTimeout(() => resolve(null), 8000)),
+    new Promise((resolve) => setTimeout(() => resolve(null), 4000)),
   ]);
   if (!loaded) {
     console.warn('cars: model downloads timed out; using procedural cars');
