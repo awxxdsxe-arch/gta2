@@ -43,7 +43,7 @@ export function preloadPeople() {
   const requests = Promise.all([get('clips'), get('skate'), ...names.map((n) => get(n + TEX))]);
   pending = Promise.race([
     requests,
-    new Promise((resolve) => setTimeout(() => resolve(null), 8000)),
+    new Promise((resolve) => setTimeout(() => resolve(null), 4000)),
   ]).then((loaded) => {
     if (!loaded) {
       console.warn('people: model downloads timed out; using procedural people');
