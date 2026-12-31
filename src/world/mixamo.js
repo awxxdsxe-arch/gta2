@@ -38,7 +38,16 @@ export function preloadPeople() {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const get = (f) => loader.loadAsync(`models/people/${f}.glb`).catch((e) => { console.warn(`people: ${f}.glb failed`, e); return null; });
   const names = QUALITY.tier === 'low' ? LOW_SET : Object.keys(CHARACTERS);
-  pending = Promise.all([get('clips'), get('skate'), ...names.map((n) => get(n + TEX))]).then(([clips, skate, ...chars]) => {
+  const requests = Promise.all([get('clips'), get('skate'), ...names.map((n) => get(n + TEX))]);
+  pending = Promise.race([
+    requests,
+    new Promise((resolve) => setTimeout(() => resolve(null), 8000)),
+  ]).then((loaded) => {
+    if (!loaded) {
+      console.warn('people: model downloads timed out; using procedural people');
+      return null;
+    }
+    const [clips, skate, ...chars] = loaded;
     if (!clips) return null;
     const lib = prepClips(clips);
     const out = { lib, skate: skate?.scene ?? null, chars: {} };
