@@ -130,7 +130,7 @@ export function buildLosSantos(scene) {
 
   // Repeated glass panels add a readable high-rise facade without thousands of draw calls.
   const windowTransforms = [];
-  const maxWindows = low ? 2600 : medium ? 5200 : 9000;
+  const maxWindows = low ? 1800 : medium ? 3600 : 5000;
   const pushWindow = (x, y, z, rotation) => {
     if (windowTransforms.length >= maxWindows) return;
     windowTransforms.push([x, y, z, rotation]);
