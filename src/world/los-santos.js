@@ -5,7 +5,11 @@ import { QUALITY } from '../quality.js';
 
 const CITY = { x0: -480, x1: -85, z0: -1000, z1: 1000 };
 const ROAD_X = [-390, -300, -210, -120];
-const ROAD_Z = Array.from({ length: 19 }, (_, i) => -990 + i * 110);
+const ROAD_Z = [...new Set([
+  ...Array.from({ length: 19 }, (_, i) => -990 + i * 110),
+  // Align connector streets with the existing Ocean Drive exits.
+  -300, -190, -79, 79, 190, 300,
+])].sort((a, b) => a - b);
 
 function rng(seed) {
   let s = seed >>> 0;
@@ -82,6 +86,7 @@ export function buildLosSantos(scene) {
   for (let zi = 0; zi < ROAD_Z.length - 1; zi++) {
     const zCenter = (ROAD_Z[zi] + ROAD_Z[zi + 1]) / 2;
     const blockDepth = ROAD_Z[zi + 1] - ROAD_Z[zi] - 14;
+    if (blockDepth < 45) continue; // leave short connector streets clear
     for (let bi = 0; bi < bands.length; bi++) {
       const [left, right] = bands[bi];
       const bandWidth = right - left;
