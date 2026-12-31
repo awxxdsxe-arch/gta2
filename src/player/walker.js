@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { EYE_HEIGHT, SEA_LEVEL } from '../world/layout.js';
 
 const WALK = 1.4, STROLL = 2.6;         // m/s
-const RADIUS = 0.3;
+const RADIUS = 0.48;            // wider player capsule clearance around city walls and facades
 const STEP_UP = 0.46;                   // highest ledge that can be stepped onto
 const MAX_WADE = 0.5;                   // deepest water the walker goes into
 const BOB = 0.025;                      // m, vertical head bob at walking pace
