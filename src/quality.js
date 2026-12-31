@@ -56,10 +56,10 @@ function detect() {
 // shadowFilter 'lite' = 20 blocker + 25 PCF samples per pixel; 'full' = 54 + 64 (?ultra only).
 const TIERS = {
   high: {
-    maxDpr: 1.5, maxPixels: 3.7e6, renderScale: 1, msaa: 4, fxaa: false, bloom: true,
-    shadowMap: [4096, 1024], shadowTaps: 5, shadowFilter: 'lite', cloudOctaves: 5,
-    oceanGrid: { rings: 400, segs: 320 }, sandRows: 440, sandDetail: 1024, printFade: [35, 60],
-    wrack: 9000, farFoliage: 1, signAtlas: 1, hotelFar: Infinity, shadowStep: 1, audioVoices: 'full',
+    maxDpr: 1.2, maxPixels: 1.8e6, renderScale: 1, msaa: 0, fxaa: true, bloom: false,
+    shadowMap: [2048, 1024], shadowTaps: 4, shadowFilter: 'lite', cloudOctaves: 4,
+    oceanGrid: { rings: 260, segs: 208 }, sandRows: 300, sandDetail: 768, printFade: [26, 45],
+    wrack: 4500, farFoliage: 0.6, signAtlas: 0.75, hotelFar: 700, shadowStep: 2, audioVoices: 'full',
   },
   medium: {
     maxDpr: 1.2, maxPixels: 1.0e6, renderScale: 1, msaa: 0, fxaa: true, bloom: false,
