@@ -27,16 +27,18 @@ const WHEEL_R = 0.36;
 // distance (m) at which the hero / parked cars drop to LOD1
 const LOD1_AT = { high: { hero: 38, parked: 42 }, medium: { hero: 30, parked: 32 }, low: { hero: 25, parked: 25 } }[QUALITY.tier] ?? { hero: 38, parked: 42 };
 
+const ASSET_BASE = 'https://cdn.jsdelivr.net/gh/StarKnightt/ocean-drive@main/public';
+
 let pending = null;
 // start the downloads early (main.js calls this before the world build)
 export function preloadCars() {
   if (pending) return pending;
   if (new URLSearchParams(location.search).get('cars') === 'procedural') return (pending = Promise.resolve([]));
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const get = (name) => loader.loadAsync(`models/${name}.glb`).catch((e) => { console.warn(`cars: ${name}.glb failed`, e); return null; });
+  const get = (name) => loader.loadAsync(`${ASSET_BASE}/models/${name}.glb`).catch((e) => { console.warn(`cars: ${name}.glb failed`, e); return null; });
   const tex = new THREE.TextureLoader();
   const small = QUALITY.tier === 'low' ? '_512' : '';
-  const map = (name) => tex.loadAsync(`textures/cars/${name}${small}.webp`).catch(() => null);
+  const map = (name) => tex.loadAsync(`${ASSET_BASE}/textures/cars/${name}${small}.webp`).catch(() => null);
   // ?hero=raw: the unoptimised Blender export (dev server only), to tell export artefacts
   // from modelling ones
   const raw = new URLSearchParams(location.search).get('hero') === 'raw';
