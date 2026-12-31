@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createSky } from './sky.js';
 import { createPost } from './renderer/post.js';
 import { buildPlaceholders } from './world/placeholders.js';
+import { buildLosSantos } from './world/los-santos.js';
 import { buildHotels } from './world/hotels.js';
 import { buildPalms, PALM_TREES } from './world/palms.js';
 import { buildStreet, STREET_COLLIDERS, KNOCKABLES } from './world/street.js';
@@ -137,6 +138,7 @@ await loadStep(0.4, 'Planting palms…'); // LOADER
 const palms = buildPalms(scene);
 await loadStep(0.5, 'Laying Ocean Drive…'); // LOADER
 buildStreet(scene);
+const losSantos = OPEN_WORLD ? buildLosSantos(scene) : { colliders: [] };
 await loadStep(0.55, 'Parking the cars…'); // LOADER
 const cars = await buildCarsGlb(scene, renderer);
 const traffic = buildTraffic(scene, { kit: cars.traffic, shot: SHOT });
@@ -160,7 +162,7 @@ const walkWorld = {
   heightAt: beach.heightAt,
   boxes: [
     // (the drivable hero car collides as the vehicle's moving circles instead of its box)
-    ...STREET_COLLIDERS.filter((c) => c.min), ...cars.colliders.filter((c) => !(c.hero && cars.drive && !SHOT)), ...beach.colliders,
+    ...STREET_COLLIDERS.filter((c) => c.min), ...losSantos.colliders, ...cars.colliders.filter((c) => !(c.hero && cars.drive && !SHOT)), ...beach.colliders,
     ...hotels.userData.footprints.map((f) => ({ min: { x: -80, y: -5, z: f.z0 }, max: { x: f.fx, y: 60, z: f.z1 } })),
   ],
   circles: [
